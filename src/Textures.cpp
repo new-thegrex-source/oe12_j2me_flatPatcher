@@ -364,6 +364,7 @@ Bytes MakeExact(Game game, const Bytes& bar, const std::vector<Bytes>& inputPage
     requested.insert(requested.end(), levelIds.begin(), levelIds.end());
     if (oe1)
         for (unsigned id = 7000; id < 7012; ++id) requested.push_back(id);
+    if (!oe1 && inputPages.empty()) requested.push_back(1008);
     const auto resources = ReadBar(bar, requested);
     std::vector<Bytes> levels;
     for (const auto id : levelIds) {
@@ -379,6 +380,8 @@ Bytes MakeExact(Game game, const Bytes& bar, const std::vector<Bytes>& inputPage
         if (!inputPages.empty() && inputPages != barPages)
             throw std::runtime_error("ftexels.bin does not match the selected Orcs & Elves BAR. "
                                      "Use the BAR by itself, or choose a matching ftexels.bin.");
+    } else if (inputPages.empty()) {
+        barPages = ReadFlatPages(resources.at(1008));
     }
     const auto& pages = inputPages.empty() ? barPages : inputPages;
     const auto palettes = ReadPalettes(resources.at(paletteId));
@@ -389,8 +392,8 @@ Bytes MakeExact(Game game, const Bytes& bar, const std::vector<Bytes>& inputPage
 
 Bytes MakePlanes(Game game, const std::map<std::string, Bytes>& entries,
                  const std::optional<Bytes>& ftexels, const std::optional<Bytes>& bar) {
-    if (!ftexels && (!bar || game == Game::OE2))
-        throw std::runtime_error("Choose a ftexels.bin texture file.");
+    if (!ftexels && !bar)
+        throw std::runtime_error("Choose a BREW BAR or ftexels.bin.");
     const auto pages = ftexels ? ReadFlatPages(Decode(*ftexels, "ftexels.bin")) : std::vector<Bytes>{};
     if (bar) return MakeExact(game, *bar, pages);
     return MakeTinted(game, entries, pages);

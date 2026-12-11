@@ -32,5 +32,7 @@ Bytes MakePlanes(Game game, const std::map<std::string, Bytes>& entries,
                  const std::optional<Bytes>& ftexels, const std::optional<Bytes>& bar);
 
 std::filesystem::path SiblingJad(const std::filesystem::path& game);
+Game DetectGame(const std::filesystem::path& jar);
+bool IsMatchingBar(Game game, const std::filesystem::path& bar);
 std::filesystem::path PatchGame(Game game, const Inputs& inputs, const Bytes& overlay);
 }

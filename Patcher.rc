@@ -1,10 +1,5 @@
 #include <windows.h>
 #include "src/resource.h"
 
-#if OE_PATCHER_EDITION == 1
-IDR_FLAT_RENDERER RCDATA "renderer/OE1/OeTexturedFlats.class"
-#elif OE_PATCHER_EDITION == 2
-IDR_FLAT_RENDERER RCDATA "renderer/OE2/OeTexturedFlats.class"
-#else
-#error An Orcs and Elves edition must be selected for this executable.
-#endif
+IDR_FLAT_RENDERER_OE1 RCDATA "renderer/OE1/OeTexturedFlats.class"
+IDR_FLAT_RENDERER_OE2 RCDATA "renderer/OE2/OeTexturedFlats.class"

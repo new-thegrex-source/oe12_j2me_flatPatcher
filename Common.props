@@ -13,16 +13,13 @@
       <LanguageStandard>stdcpp17</LanguageStandard>
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
       <AdditionalIncludeDirectories>$(MSBuildThisFileDirectory)third_party;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <PreprocessorDefinitions>OE_PATCHER_EDITION=$(PatcherEdition);UNICODE;_UNICODE;NOMINMAX;WIN32_LEAN_AND_MEAN;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>UNICODE;_UNICODE;NOMINMAX;WIN32_LEAN_AND_MEAN;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <RuntimeLibrary Condition="'$(Configuration)'=='Release'">MultiThreaded</RuntimeLibrary>
       <RuntimeLibrary Condition="'$(Configuration)'=='Debug'">MultiThreadedDebug</RuntimeLibrary>
     </ClCompile>
-    <ResourceCompile>
-      <PreprocessorDefinitions>OE_PATCHER_EDITION=$(PatcherEdition);%(PreprocessorDefinitions)</PreprocessorDefinitions>
-    </ResourceCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
-      <AdditionalDependencies>bcrypt.lib;ole32.lib;shell32.lib;uuid.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>bcrypt.lib;comctl32.lib;ole32.lib;shell32.lib;uuid.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <AdditionalManifestDependencies>type='win32' name='Microsoft.Windows.Common-Controls' version='6.0.0.0' processorArchitecture='*' publicKeyToken='6595b64144ccf1df' language='*';%(AdditionalManifestDependencies)</AdditionalManifestDependencies>
     </Link>
   </ItemDefinitionGroup>
@@ -36,8 +33,10 @@
     <ClInclude Include="src\resource.h" />
     <ClInclude Include="third_party\miniz.h" />
     <ResourceCompile Include="Patcher.rc" />
-    <None Include="renderer\OE$(PatcherEdition)\OeTexturedFlats.java" />
-    <None Include="renderer\OE$(PatcherEdition)\OeTexturedFlats.class" />
+    <None Include="renderer\OE1\OeTexturedFlats.java" />
+    <None Include="renderer\OE1\OeTexturedFlats.class" />
+    <None Include="renderer\OE2\OeTexturedFlats.java" />
+    <None Include="renderer\OE2\OeTexturedFlats.class" />
     <None Include="README.md" />
   </ItemGroup>
 </Project>

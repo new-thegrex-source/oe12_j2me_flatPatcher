@@ -1,13 +1,17 @@
-# oe12_j2me_flatPatcher
-Bring Floor and Cell Textures to your own legally owned copy of J2me's Orcs &amp; Elves I and II!
+# Orcs & Elves Flat Patcher
+
+One Windows patcher for textured floors and ceilings in the Java ME versions of Orcs & Elves and Orcs & Elves II. Supply the original game JAR and the matching BREW BAR from your own copies.
+
+## Use
+
+1. Extract the release ZIP. Put the matching BREW BAR next to `FlatsPatcher.exe`.
+2. Drag a JAR onto the executable to write `<name>_textured.jar` and its matching JAD in the patcher folder. Or start the executable, select a JAR, then save next to the source, next to the patcher, or to a path you choose.
+3. If the patcher cannot find a matching BAR next to its executable, select one in the file dialog.
+
+The patcher detects the game from the JAR. It writes a separate JAR and JAD and checks for an existing destination. A BAR supplies the floor and ceiling resources directly.
 
 ## Build
 
-Open [FlatsPatchers.sln](FlatsPatchers.sln) in Visual Studio 2022 with the **Desktop development with C++** workload and a Windows SDK. Build **Release | x64** to produce the two Windows executables in bin/x64/Release.
-
-- **OE1FlatsPatcher** takes a Java ME JAR plus the first game's BREW BAR. An extracted OE1 ftexels.bin can also be used for textures tinted to match the J2ME maps.
-- **OE2FlatsPatcher** takes a Java ME JAR and a BREW ftexels.bin. The BREW BAR is optional and supplies the original colors and tile assignments.
-
-Run either executable with no arguments to open its window. Each patcher writes a separate JAR and JAD. Supply your own game and BREW resources. The repository includes the authored Java ME renderer classes embedded at build time.
+Open [FlatsPatchers.sln](FlatsPatchers.sln) in Visual Studio 2022 with the **Desktop development with C++** workload and the Windows SDK. **Release | x64** builds `bin/x64/Release/FlatsPatcher.exe`. The project embeds both Java ME renderer modules from [renderer](renderer).
 
 [Инструкция по сборке и командной строке](BUILDING.ru.md)

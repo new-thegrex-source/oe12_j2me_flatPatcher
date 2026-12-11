@@ -12,9 +12,9 @@
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>17.0</VCProjectVersion>
-    <ProjectGuid>{402122F8-17BA-447F-B455-D0F5F20B9A16}</ProjectGuid>
+    <ProjectGuid>{54CABF16-C493-46D4-9D96-1F21C2D66C92}</ProjectGuid>
     <Keyword>Win32Proj</Keyword>
-    <RootNamespace>OE2FlatsPatcher</RootNamespace>
+    <RootNamespace>FlatsPatcher</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
@@ -26,9 +26,6 @@
     <UseDebugLibraries Condition="'$(Configuration)'=='Release'">false</UseDebugLibraries>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
-  <PropertyGroup>
-    <PatcherEdition>2</PatcherEdition>
-  </PropertyGroup>
   <Import Project="Common.props" />
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>

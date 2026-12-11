@@ -2,9 +2,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "OE1FlatsPatcher", "OE1FlatsPatcher.vcxproj", "{54CABF16-C493-46D4-9D96-1F21C2D66C92}"
-EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "OE2FlatsPatcher", "OE2FlatsPatcher.vcxproj", "{402122F8-17BA-447F-B455-D0F5F20B9A16}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "FlatsPatcher", "FlatsPatcher.vcxproj", "{54CABF16-C493-46D4-9D96-1F21C2D66C92}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -16,10 +14,6 @@ Global
 		{54CABF16-C493-46D4-9D96-1F21C2D66C92}.Debug|x64.Build.0 = Debug|x64
 		{54CABF16-C493-46D4-9D96-1F21C2D66C92}.Release|x64.ActiveCfg = Release|x64
 		{54CABF16-C493-46D4-9D96-1F21C2D66C92}.Release|x64.Build.0 = Release|x64
-		{402122F8-17BA-447F-B455-D0F5F20B9A16}.Debug|x64.ActiveCfg = Debug|x64
-		{402122F8-17BA-447F-B455-D0F5F20B9A16}.Debug|x64.Build.0 = Debug|x64
-		{402122F8-17BA-447F-B455-D0F5F20B9A16}.Release|x64.ActiveCfg = Release|x64
-		{402122F8-17BA-447F-B455-D0F5F20B9A16}.Release|x64.Build.0 = Release|x64
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

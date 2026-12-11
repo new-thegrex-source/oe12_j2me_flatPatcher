@@ -6,6 +6,7 @@
 *.suo
 *.pdb
 *.exe
+*.zip
 *.jar
 *.jad
 *.bar

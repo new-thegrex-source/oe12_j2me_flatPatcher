@@ -208,10 +208,32 @@ std::filesystem::path SiblingJad(const std::filesystem::path& game) {
     return std::filesystem::is_regular_file(jad, error) ? jad : std::filesystem::path();
 }
 
+Game DetectGame(const std::filesystem::path& jar) {
+    const auto entries = ReadArchive(ReadFileBytes(jar, ArchiveLimit));
+    if (entries.count("OeTexturedFlats.class") || entries.count("oe-flats.bin"))
+        throw std::runtime_error("This JAR already has the textured floor and ceiling patch.");
+    for (const auto edition : {Game::OE1, Game::OE2}) {
+        try {
+            FindRenderer(edition, entries);
+            return edition;
+        } catch (const std::runtime_error&) {}
+    }
+    throw std::runtime_error("No supported Orcs & Elves renderer class was found in the JAR.");
+}
+
+bool IsMatchingBar(Game game, const std::filesystem::path& bar) {
+    try {
+        MakePlanes(game, {}, std::nullopt, ReadFileBytes(bar, ArchiveLimit));
+        return true;
+    } catch (const std::runtime_error&) {
+        return false;
+    }
+}
+
 std::filesystem::path PatchGame(Game game, const Inputs& inputs, const Bytes& overlay) {
     if (inputs.game.empty() || inputs.output.empty()) throw std::runtime_error("Choose the original JAR and an output path.");
-    if (inputs.ftexels.empty() && (game == Game::OE2 || inputs.bar.empty()))
-        throw std::runtime_error(game == Game::OE1 ? "Choose an Orcs & Elves BREW BAR or ftexels.bin." : "Choose ftexels.bin from Orcs & Elves II BREW.");
+    if (inputs.ftexels.empty() && inputs.bar.empty())
+        throw std::runtime_error("Choose a BREW BAR or ftexels.bin from the same game.");
     const auto output = fs::absolute(inputs.output);
     if (LowerAscii(output.extension().u8string()) != ".jar") throw std::runtime_error("The output filename must end in .jar.");
     auto jadOutput = output;

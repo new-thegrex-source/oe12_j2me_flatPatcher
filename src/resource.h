@@ -1,2 +1,3 @@
 #pragma once
-#define IDR_FLAT_RENDERER 100
+#define IDR_FLAT_RENDERER_OE1 100
+#define IDR_FLAT_RENDERER_OE2 101
