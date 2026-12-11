@@ -1,0 +1,15 @@
+/.vs/
+/bin/
+/obj/
+*.VC.db
+*.user
+*.suo
+*.pdb
+*.exe
+*.jar
+*.jad
+*.bar
+*.bin
+*.class
+!/renderer/OE1/OeTexturedFlats.class
+!/renderer/OE2/OeTexturedFlats.class
